@@ -1,3 +1,6 @@
+let humanScore = 0;
+let computerScore = 0;
+
 function getComputerChoice() {
 
     function getRandomInt(max) {
@@ -23,7 +26,7 @@ function getComputerChoice() {
 }
 
 function getHumanChoice() {
-    
+
     let choice = prompt("Please choose your move (Rock, Paper, Scissors)").toLowerCase()
 
     return choice;
