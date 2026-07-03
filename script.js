@@ -21,3 +21,11 @@ function getComputerChoice() {
     }
 
 }
+
+function getHumanChoice() {
+    
+    let choice = prompt("Please choose your move (Rock, Paper, Scissors)").toLowerCase()
+
+    return choice;
+}
+
