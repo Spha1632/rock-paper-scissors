@@ -1,9 +1,6 @@
 let humanScore = 0;
 let computerScore = 0;
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
-
 function getComputerChoice() {
 
     function getRandomInt(max) {
@@ -15,13 +12,10 @@ function getComputerChoice() {
     switch (randmonInt) {
         case 0:
             return "rock";
-            break;
         case 1:
             return "paper";
-            break;
         case 2:
             return "scissors";
-            break;
         default:
             break;
     }
@@ -35,35 +29,63 @@ function getHumanChoice() {
     return choice;
 }
 
-function playRound(humanChoice, computerChoice) {
+function playGame() {
 
-    if (
-        (humanChoice === "rock" && computerChoice === "scissors") ||
-        (humanChoice === "paper" && computerChoice === "rock") ||
-        (humanChoice === "scissors" && computerChoice === "paper")
-    ) {
+    const humanSelection = getHumanChoice();
+    const computerSelection = getComputerChoice();
 
-        return `
-        You: ${humanChoice}
-        Computer: ${computerChoice}
-        Congrats! ${humanChoice} beats ${computerChoice}`;
+    function playRound(humanChoice, computerChoice) {
 
-    } else if (humanChoice === computerChoice) {
+        let choiceMade = `
+            You chose: ${humanChoice}
+            Computer chose: ${computerChoice}
+        `;
 
-        return `
-        You: ${humanChoice}
-        Computer: ${computerChoice}
-        It's a tie`;
+        if (
+            (humanChoice === "rock" && computerChoice === "scissors") ||
+            (humanChoice === "paper" && computerChoice === "rock") ||
+            (humanChoice === "scissors" && computerChoice === "paper")
+        ) {
 
-    } else {
+            humanScore = humanScore + 1;
 
-        return `
-        You: ${humanChoice}
-        Computer: ${computerChoice}
-        You lose! ${computerChoice} beats ${humanChoice}`;
+            return `
+        ${choiceMade}
+        Congrats! ${humanChoice} beats ${computerChoice}
+        
+        Score: Player - ${humanScore} | Computer - ${computerScore}
+        `;
 
+        } else if (humanChoice === computerChoice) {
+
+            return `
+        ${choiceMade}
+        It's a tie
+        
+        Score: Player - ${humanScore} | Computer - ${computerScore}
+        `;
+
+        } else {
+
+            computerScore = computerScore + 1;
+
+            return `
+        ${choiceMade}
+        You lose! ${computerChoice} beats ${humanChoice}
+        
+        Score: Player - ${humanScore} | Computer - ${computerScore}
+        `;
+
+        }
     }
+
+    return playRound(humanSelection, computerSelection);
+
 }
 
-console.log(playRound(humanSelection, computerSelection));
+console.log(playGame());
+console.log(playGame());
+console.log(playGame());
+console.log(playGame());
+console.log(playGame());
 
