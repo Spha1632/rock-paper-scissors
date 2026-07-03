@@ -1,6 +1,9 @@
 let humanScore = 0;
 let computerScore = 0;
 
+const humanSelection = getHumanChoice();
+const computerSelection = getComputerChoice();
+
 function getComputerChoice() {
 
     function getRandomInt(max) {
@@ -31,4 +34,36 @@ function getHumanChoice() {
 
     return choice;
 }
+
+function playRound(humanChoice, computerChoice) {
+
+    if (
+        (humanChoice === "rock" && computerChoice === "scissors") ||
+        (humanChoice === "paper" && computerChoice === "rock") ||
+        (humanChoice === "scissors" && computerChoice === "paper")
+    ) {
+
+        return `
+        You: ${humanChoice}
+        Computer: ${computerChoice}
+        Congrats! ${humanChoice} beats ${computerChoice}`;
+
+    } else if (humanChoice === computerChoice) {
+
+        return `
+        You: ${humanChoice}
+        Computer: ${computerChoice}
+        It's a tie`;
+
+    } else {
+
+        return `
+        You: ${humanChoice}
+        Computer: ${computerChoice}
+        You lose! ${computerChoice} beats ${humanChoice}`;
+
+    }
+}
+
+console.log(playRound(humanSelection, computerSelection));
 
