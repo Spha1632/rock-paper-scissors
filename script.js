@@ -22,12 +22,55 @@ function getComputerChoice() {
 
 }
 
+function updateDOM(humanScore, computerScore, humanChoice, computerChoice) {
+    let playerScoreElement = document.querySelector(".player-score");
+    let computerScoreElement = document.querySelector(".computer-score");
+    let playerChoiceElement = document.querySelector(".player-choice");
+    let computerChoiceElement = document.querySelector(".computer-choice");
+
+    playerScoreElement.textContent = humanScore;
+    computerScoreElement.textContent = computerScore;
+    playerChoiceElement.textContent = humanChoice;
+    computerChoiceElement.textContent = computerChoice;
+}
+
+function resetDOM(humanChoice, computerChoice) {
+
+    const headingElement = document.querySelector("h2");
+    const MESSAGE = "Choose your move"
+
+    if (humanScore === 5) {
+        setTimeout(() => {
+            humanScore = 0;
+            computerScore = 0;
+            headingElement.innerHTML = MESSAGE;
+            humanChoice.innerHTML = "";
+            computerChoice.innerHTML = "";
+        }, 3000);
+
+        headingElement.innerHTML = "Congratulations You Win"
+
+    } else if (computerScore === 5) {
+        setTimeout(() => {
+            humanScore = 0;
+            computerScore = 0;
+            headingElement.innerHTML = MESSAGE;
+            humanChoice.innerHTML = "";
+            computerChoice.innerHTML = "";
+        }, 3000);
+
+        headingElement.innerHTML = "Unfortunately You lose"
+    }
+
+
+}
+
 function playGame() {
 
     const moves = document.querySelector(".buttons");
-    const computerSelection = getComputerChoice();
 
     moves.addEventListener("click", (e) => {
+        const computerSelection = getComputerChoice();
         let humanSelection = e.target.id;
         console.log(playRound(humanSelection, computerSelection))
     })
@@ -35,11 +78,6 @@ function playGame() {
 }
 
 function playRound(humanChoice, computerChoice) {
-
-    let choiceMade = `
-            You chose: ${humanChoice}
-            Computer chose: ${computerChoice}
-        `;
 
     if (
         (humanChoice === "rock" && computerChoice === "scissors") ||
@@ -49,32 +87,21 @@ function playRound(humanChoice, computerChoice) {
 
         humanScore = humanScore + 1;
 
-        return `
-        ${choiceMade}
-        Congrats! ${humanChoice} beats ${computerChoice}
-        
-        Score: Player - ${humanScore} | Computer - ${computerScore}
-        `;
+        resetDOM(humanChoice, computerChoice)
+        updateDOM(humanScore, computerScore, humanChoice, computerChoice)
 
     } else if (humanChoice === computerChoice) {
 
-        return `
-        ${choiceMade}
-        It's a tie
-        
-        Score: Player - ${humanScore} | Computer - ${computerScore}
-        `;
+        resetDOM(humanChoice, computerChoice)
+        updateDOM(humanScore, computerScore, humanChoice, computerChoice)
 
     } else {
 
         computerScore = computerScore + 1;
 
-        return `
-        ${choiceMade}
-        You lose! ${computerChoice} beats ${humanChoice}
+        resetDOM(humanChoice, computerChoice)
+        updateDOM(humanScore, computerScore, humanChoice, computerChoice)
         
-        Score: Player - ${humanScore} | Computer - ${computerScore}
-        `;
 
     }
 }
