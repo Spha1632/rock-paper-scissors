@@ -22,70 +22,61 @@ function getComputerChoice() {
 
 }
 
-function getHumanChoice() {
-
-    let choice = prompt("Please choose your move (Rock, Paper, Scissors)").toLowerCase()
-
-    return choice;
-}
-
 function playGame() {
 
-    const humanSelection = getHumanChoice();
+    const moves = document.querySelector(".buttons");
     const computerSelection = getComputerChoice();
 
-    function playRound(humanChoice, computerChoice) {
+    moves.addEventListener("click", (e) => {
+        let humanSelection = e.target.id;
+        console.log(playRound(humanSelection, computerSelection))
+    })
 
-        let choiceMade = `
+}
+
+function playRound(humanChoice, computerChoice) {
+
+    let choiceMade = `
             You chose: ${humanChoice}
             Computer chose: ${computerChoice}
         `;
 
-        if (
-            (humanChoice === "rock" && computerChoice === "scissors") ||
-            (humanChoice === "paper" && computerChoice === "rock") ||
-            (humanChoice === "scissors" && computerChoice === "paper")
-        ) {
+    if (
+        (humanChoice === "rock" && computerChoice === "scissors") ||
+        (humanChoice === "paper" && computerChoice === "rock") ||
+        (humanChoice === "scissors" && computerChoice === "paper")
+    ) {
 
-            humanScore = humanScore + 1;
+        humanScore = humanScore + 1;
 
-            return `
+        return `
         ${choiceMade}
         Congrats! ${humanChoice} beats ${computerChoice}
         
         Score: Player - ${humanScore} | Computer - ${computerScore}
         `;
 
-        } else if (humanChoice === computerChoice) {
+    } else if (humanChoice === computerChoice) {
 
-            return `
+        return `
         ${choiceMade}
         It's a tie
         
         Score: Player - ${humanScore} | Computer - ${computerScore}
         `;
 
-        } else {
+    } else {
 
-            computerScore = computerScore + 1;
+        computerScore = computerScore + 1;
 
-            return `
+        return `
         ${choiceMade}
         You lose! ${computerChoice} beats ${humanChoice}
         
         Score: Player - ${humanScore} | Computer - ${computerScore}
         `;
 
-        }
     }
-
-    return playRound(humanSelection, computerSelection);
-
 }
 
-console.log(playGame());
-console.log(playGame());
-console.log(playGame());
-console.log(playGame());
-console.log(playGame());
-
+playGame();
