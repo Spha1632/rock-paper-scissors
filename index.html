@@ -1,25 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rock Paper Scissors</title>
 </head>
+
 <body>
 
     <h1>Rock Paper Scissors Game</h1>
     <h2>Choose your move</h2>
-    <div class="score">
-        <div>Player Score: <span class="player-score"></span>0</div>
-        <div>Computer Score: <span class="computer-score"></span>0</div>
+
+    <div class="game-dashboard">
+        <div class="choice">
+            <div>Player Choice: <span class="player-choice"></span></div>
+            <div>Computer Choice: <span class="computer-choice"></span></div>
+        </div>
+        <div class="score">
+            <div>Player Score: <span class="player-score"></span></div>
+            <div>Computer Score: <span class="computer-score"></span></div>
+        </div>
     </div>
 
     <div class="buttons">
         <button class="moves"><img id="rock" src="./images/rock.png" alt="rock" height="250" width="250"></button>
         <button class="moves"><img id="paper" src="./images/paper.png" alt="paper" height="250" width="250"></button>
-        <button class="moves"><img id="scissors" src="./images/scissors.png" alt="scissors" height="250" width="250"></button>
+        <button class="moves"><img id="scissors" src="./images/scissors.png" alt="scissors" height="250"
+                width="250"></button>
     </div>
-    
+
     <script src="./script.js"></script>
 </body>
+
 </html>
